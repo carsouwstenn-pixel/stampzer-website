@@ -66,6 +66,13 @@
     .pr-price .pr-amt{font-family:var(--font-display,'Seatren'),Georgia,serif;font-weight:400;font-size:48px;line-height:1;color:var(--ink)}
     .pr-price .per{color:var(--muted);font-size:15px}
     .pr-annual{color:var(--green-900);font-size:13.5px;margin:9px 0 0;min-height:19px}
+    /* Pilot: echte prijs als doorgestreept anker, 'nu gratis' als hero */
+    .pr-price--struck{opacity:.72}
+    .pr-price--struck .pr-cur{font-size:18px}
+    .pr-price--struck .pr-amt{font-size:30px}
+    .pr-price--struck .pr-cur,.pr-price--struck .pr-amt,.pr-price--struck .per{color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:rgba(108,116,88,.75)}
+    .pr-pilotnow{font-family:var(--font-display,'Seatren'),Georgia,serif;font-weight:400;font-size:40px;line-height:1;color:var(--green-900);margin:7px 0 0}
+    .pr-pilotnow small{display:block;font-family:"Inter",system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--green-900);opacity:.85;margin-top:6px}
     .pr-feat{list-style:none;padding:0;margin:18px 0 22px;flex:1}
     .pr-feat li{position:relative;padding-left:27px;margin:11px 0;font-size:14.5px;color:var(--text);line-height:1.5}
     .pr-feat li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:rgba(41,199,0,.14);
@@ -135,7 +142,8 @@
         <div class="pr-card">
           <h2 class="pr-name">Starter</h2>
           <p class="pr-for">Voor één zaak die vaste klanten wil belonen.</p>
-          <div class="pr-price"><span class="pr-cur">€</span><span class="pr-amt" data-m="29" data-y="24">24</span><span class="per">/ maand</span></div>
+          <div class="pr-price pr-price--struck"><span class="pr-cur">€</span><span class="pr-amt" data-m="29" data-y="24">24</span><span class="per">/ maand</span></div>
+          <div class="pr-pilotnow">Nu gratis <small>tijdens de pilot</small></div>
           <p class="pr-annual"><span class="pr-term" data-m="Maandelijks &middot; opzegbaar wanneer je wilt" data-y="Jaarlijks betaald &middot; bespaar &euro;60 per jaar">Jaarlijks betaald &middot; bespaar &euro;60 per jaar</span></p>
           <ul class="pr-feat">
             <li class="pr-lead">Alles om te beginnen</li>
@@ -153,7 +161,8 @@
           <span class="pr-badge">Aanrader</span>
           <h2 class="pr-name">Pro</h2>
           <p class="pr-for">Voor meerdere locaties en wie meer uit z'n klanten haalt.</p>
-          <div class="pr-price"><span class="pr-cur">€</span><span class="pr-amt" data-m="49" data-y="41">41</span><span class="per">/ maand</span></div>
+          <div class="pr-price pr-price--struck"><span class="pr-cur">€</span><span class="pr-amt" data-m="49" data-y="41">41</span><span class="per">/ maand</span></div>
+          <div class="pr-pilotnow">Nu gratis <small>tijdens de pilot</small></div>
           <p class="pr-annual"><span class="pr-term" data-m="Maandelijks &middot; opzegbaar wanneer je wilt" data-y="Jaarlijks betaald &middot; bespaar &euro;96 per jaar">Jaarlijks betaald &middot; bespaar &euro;96 per jaar</span></p>
           <ul class="pr-feat">
             <li class="pr-lead">Alles van Starter, plus:</li>
