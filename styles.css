@@ -864,11 +864,49 @@ a.gidscard:hover { transform: translateY(-6px); box-shadow: var(--shadow-sm); bo
 .maker__acties .btn { width: 100%; justify-content: center; }
 .maker__note { font-size: .8rem; color: var(--muted); margin: 0; text-align: center; }
 .maker:not(.maker--actief) .maker__alleenjs { display: none; }
+/* Kaart en knoppen apart: op mobiel komt de kaart boven de velden en komen de knoppen erna. */
+.maker__voorbeeld { display: grid; justify-items: center; gap: 14px; width: 100%; }
+.maker__doe { display: grid; gap: 14px; width: 100%; }
+.maker__acties .maker__note + .btn { margin-top: 8px; }
+.maker__note a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+/* De vraag na de klik op live: waar zie je je klanten? */
+.maker__vraag { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 18px 16px; border: 1.5px solid var(--green-700); border-radius: 18px; background: var(--paper); }
+.maker__vraag[hidden], .maker__route[hidden] { display: none; }
+.maker--vraag .maker__acties .maker__alleenjs { display: none; }
+.maker__vraag:focus { outline: none; }
+.maker__vraag legend { float: left; width: 100%; padding: 0; margin: 0 0 2px; font-weight: 600; font-size: .95rem; line-height: 1.35; color: var(--ink); }
+.maker__optie { position: relative; display: block; }
+.maker__optie input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.maker__optie span { position: relative; display: block; padding: 11px 12px 11px 40px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-size: .9rem; line-height: 1.35; color: var(--text); }
+.maker__optie span::before { content: ""; position: absolute; left: 13px; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--muted); background: #fff; }
+.maker__optie input:checked + span { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+.maker__optie input:checked + span::before { border: 5px solid var(--green-700); }
+.maker__optie input:focus-visible + span { outline: 3px solid rgba(41, 199, 0, .45); outline-offset: 2px; }
+.maker__route { display: grid; gap: 12px; padding-top: 6px; }
+/* Bij het in beeld schuiven: vrij van de vaste kop en van de WhatsApp-knop rechtsonder. */
+.maker__vraag, .maker__route { scroll-margin: 96px 0 104px; }
+.maker__route p { margin: 0; font-size: .9rem; line-height: 1.5; color: var(--text); }
+.maker__route .btn { width: 100%; justify-content: center; }
 @media (max-width: 900px) {
   .maker { grid-template-columns: 1fr; gap: 28px; padding: 20px; }
-  .maker__preview { position: static; order: -1; }
+  .maker__preview { display: contents; }
+  .maker__voorbeeld { order: -1; }
+  .maker__doe { order: 1; }
   .maker__kaart { min-height: 0; }
   .maker__kaart > .wcard { zoom: .84; }
+}
+/* Onder de maker: wat er na het aanmelden gebeurt, en een echte klant. */
+.maker-uitleg { margin-top: 72px; }
+.maker-uitleg .section__head { margin-bottom: 36px; }
+.maker-uitleg__extra { margin: 24px 0 0; max-width: 760px; color: var(--text); }
+.maker-bewijs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px 26px; align-items: center; max-width: 860px; margin: 36px 0 0; padding: 24px 28px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+.maker-bewijs__logo { grid-row: span 2; display: block; width: 132px; height: auto; box-sizing: content-box; padding: 12px 14px; background: var(--paper-2); border-radius: 12px; }
+.maker-bewijs__q { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.35; word-spacing: .12em; color: var(--ink); }
+.maker-bewijs__wie { margin: 0; font-size: .9rem; color: var(--muted); }
+.maker-bewijs__wie b { color: var(--ink); }
+@media (max-width: 640px) {
+  .maker-bewijs { grid-template-columns: 1fr; padding: 22px; }
+  .maker-bewijs__logo { grid-row: auto; width: 110px; }
 }
 .maker-print { display: none; }
 @media print {

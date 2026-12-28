@@ -26,6 +26,7 @@ export const BRANCHES = [
   { id: 'kapper', label: 'Kapper', kaartNaam: 'Knipkaart', beloning: 'Halve prijs op je knipbeurt', stempels: 6, kleur: '#0ea5a3' },
   { id: 'nagels', label: 'Nagelstudio', kaartNaam: 'Beautykaart', beloning: 'Gratis behandeling', stempels: 8, kleur: '#e23b6d' },
   { id: 'sport', label: 'Sportschool', kaartNaam: 'Trainingskaart', beloning: 'Gratis les', stempels: 10, kleur: '#2d7ff9' },
+  { id: 'spa', label: 'Spa en wellness', kaartNaam: 'Wellnesskaart', beloning: 'Gratis upgrade naar een massage', stempels: 5, kleur: '#46685c' },
   { id: 'anders', label: 'Iets anders', kaartNaam: 'Spaarkaart', beloning: 'Een gratis extra', stempels: 10, kleur: '#29c700' },
 ] as const
 
